@@ -13,7 +13,7 @@ Seus dados ficam só no seu computador (pasta `dados/`). Nada é enviado para se
 ## Instalação (5 minutos)
 
 1. Instale o **Node.js LTS**: https://nodejs.org (próximo, próximo, concluir).
-2. Baixe este projeto: botão verde **Code → Download ZIP** e descompacte.
+2. Descompacte o arquivo **`Buscador-de-Vagas.zip`** numa pasta do seu computador (ex.: Documentos).
 3. Abra:
    - **Windows:** dois cliques em **`Iniciar.bat`**;
    - **macOS/Linux:** no terminal, `sh iniciar.sh`.
@@ -32,7 +32,7 @@ Confira o que foi lido (nome, telefone, tópicos de cada experiência), corrija 
 
 ## Buscando vagas
 
-1. **Buscar vagas** → marque as **áreas** (os termos de busca são preenchidos) → ajuste cidade e **"Publicadas nos últimos (dias)"**.
+1. **Buscar vagas**: as **áreas já vêm marcadas a partir do seu perfil** (ex.: quem é dev front-end recebe "Desenvolvedor Front-end"). Ajuste se quiser, além da cidade e de **"Publicadas nos últimos (dias)"**. Com "Guardar só vagas das áreas marcadas" ligado, vagas de outras áreas (ex.: suporte) são descartadas, e a lista tem o filtro **"Só vagas das minhas áreas"**.
 2. Não achou sua área? **+ Criar uma área nova** (ex.: "Desenvolvedor PHP", termos "desenvolvedor php, desenvolvedor laravel").
 3. Clique numa vaga: aderência, alertas (sênior, superior completo, outra cidade, CNH…), palavras-chave em verde (você tem) e vermelho (falta), e o currículo pronto ao lado.
 4. Edite clicando no texto; use o **Banco de tópicos** para trocar tópicos. A **nota ATS** atualiza na hora.
