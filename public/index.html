@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de Vagas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Buscador de Vagas</h1>
+    <nav>
+      <button class="primario" data-abrir="modal-busca">Buscar vagas</button>
+      <button data-abrir="modal-colar">Colar vaga</button>
+      <button id="btn-perfil">Meu perfil</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="lista">
+      <div class="filtros">
+        <input id="f-texto" type="search" placeholder="Filtrar por cargo ou empresa">
+        <div class="linha">
+          <select id="f-fonte"><option value="">Todas as fontes</option><option>LinkedIn</option><option>Catho</option><option>Sólides</option><option>APInfo</option><option>Manual</option></select>
+          <select id="f-status">
+            <option value="ativas">Ativas</option><option value="nova">Novas</option><option value="interesse">Interesse</option>
+            <option value="candidatado">Candidatado</option><option value="descartada">Descartadas</option><option value="">Todas</option>
+          </select>
+        </div>
+        <div class="linha">
+          <select id="f-dias" title="Data de publicação">
+            <option value="1">Últimas 24 h</option><option value="3">Últimos 3 dias</option><option value="7" selected>Últimos 7 dias</option>
+            <option value="15">Últimos 15 dias</option><option value="30">Últimos 30 dias</option><option value="9999">Qualquer data</option>
+          </select>
+          <select id="f-ordem"><option value="aderencia">Maior aderência</option><option value="data">Mais recentes</option></select>
+        </div>
+        <label class="mini check"><input type="checkbox" id="f-minhas" checked> Só vagas das minhas áreas <span id="f-minhas-nomes"></span></label>
+        <label class="mini">Aderência mínima: <output id="f-min-v">0</output>%<input id="f-min" type="range" min="0" max="90" step="5" value="0"></label>
+      </div>
+      <p id="contagem" class="mini"></p>
+      <ul id="vagas"></ul>
+    </aside>
+
+    <section class="vaga" id="painel-vaga">
+      <div class="vazio">Busque vagas ou cole uma vaga para começar.</div>
+    </section>
+
+    <section class="curriculo" id="painel-cv">
+      <div class="barra-cv">
+        <span id="status-cv" class="mini"></span>
+        <div class="acoes">
+          <button id="btn-regerar" title="Descarta suas edições e monta de novo pela vaga">Remontar</button>
+          <button id="btn-imprimir">Imprimir / PDF</button>
+          <button id="btn-exportar" class="primario">Exportar DOCX + PDF</button>
+        </div>
+      </div>
+      <div id="ats" class="ats" hidden></div>
+      <div id="aviso-pagina" class="aviso" hidden></div>
+      <div class="folha-wrap"><article id="folha" class="folha"></article></div>
+      <details class="banco" open>
+        <summary>Banco de tópicos (marque para incluir)</summary>
+        <div id="banco"></div>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="modal-busca">
+    <form method="dialog" id="form-busca">
+      <h2>Buscar vagas</h2>
+      <div>
+        <div class="mini">Áreas (marque uma ou mais; os termos de busca são preenchidos abaixo)</div>
+        <div id="b-sugeridas" class="mini"></div>
+        <div id="b-areas" class="chips-sel"></div>
+        <label class="mini check"><input type="checkbox" id="b-so-areas"> Guardar só vagas das áreas marcadas (descarta, por exemplo, vagas de suporte para quem é front-end)</label>
+        <details class="nova-area"><summary class="mini">+ Criar uma área nova</summary>
+          <div class="linha"><label>Nome<input id="na-nome" placeholder="Ex.: Desenvolvedor PHP"></label><label>Título no currículo<input id="na-titulo" placeholder="Desenvolvedor PHP"></label></div>
+          <label>Termos de busca (separados por vírgula)<input id="na-termos" placeholder="desenvolvedor php, desenvolvedor laravel"></label>
+          <button type="button" id="na-salvar">Salvar área</button>
+        </details>
+      </div>
+      <label>Termos de busca (um por linha — pode editar à vontade)<textarea id="b-termos" rows="5"></textarea></label>
+      <fieldset class="linha"><legend>Fontes</legend>
+        <label><input type="checkbox" value="linkedin" name="fonte"> LinkedIn</label>
+        <label><input type="checkbox" value="catho" name="fonte"> Catho</label>
+        <label><input type="checkbox" value="solides" name="fonte"> Sólides</label>
+        <label><input type="checkbox" value="apinfo" name="fonte"> APInfo</label>
+      </fieldset>
+      <div class="linha">
+        <label>Local (LinkedIn)<input id="b-local"></label>
+        <label>Cidade-UF (Catho)<input id="b-catho" placeholder="sao-paulo-sp"></label>
+        <label>Páginas<input id="b-paginas" type="number" min="1" max="5"></label>
+        <label>Publicadas nos últimos (dias)<input id="b-dias" type="number" min="1" max="30"></label>
+      </div>
+      <p class="mini">A busca é feita devagar de propósito, para os sites não bloquearem. Pode levar alguns minutos.</p>
+      <pre id="b-resultado" class="mini" hidden></pre>
+      <menu><button value="cancel">Fechar</button><button id="b-ir" class="primario" value="default">Buscar</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="modal-colar">
+    <form method="dialog" id="form-colar">
+      <h2>Colar vaga</h2>
+      <p class="mini">Para vagas de qualquer site (Gupy, Indeed, e-mail…): cole o texto e o currículo é montado igual.</p>
+      <div class="linha"><label>Cargo*<input name="titulo" required></label><label>Empresa<input name="empresa"></label></div>
+      <div class="linha"><label>Local<input name="local"></label><label>Link<input name="link" type="url"></label></div>
+      <label>Descrição da vaga*<textarea name="descricao" rows="12" required></textarea></label>
+      <menu><button value="cancel" formnovalidate>Cancelar</button><button class="primario" value="default">Adicionar</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="modal-perfil">
+    <form method="dialog" id="form-perfil">
+      <h2>Seu perfil</h2>
+      <p id="p-boasvindas" class="aviso" hidden>Bem-vindo! Para começar, importe seu currículo (PDF ou DOCX) ou o PDF do seu LinkedIn. O programa lê tudo e monta seu perfil base.</p>
+      <fieldset class="importar">
+        <legend>Importar</legend>
+        <label>Arquivo do currículo (PDF, DOCX ou TXT) — vale o PDF do LinkedIn
+          <input id="p-arquivo" type="file" accept=".pdf,.docx,.txt"></label>
+        <div class="linha">
+          <label>Ou o link do seu LinkedIn<input id="p-link" placeholder="https://www.linkedin.com/in/seu-nome"></label>
+          <button type="button" id="p-link-ir" style="flex:0 0 auto;align-self:end">Usar link</button>
+        </div>
+        <div id="p-import-res" class="mini"></div>
+      </fieldset>
+      <p class="mini">Abaixo fica o perfil completo. Revise o que foi lido (nome, contato, tópicos de cada experiência) e clique em Salvar. Dica: quanto mais tópicos verdadeiros em cada experiência, melhor o algoritmo escolhe para cada vaga.</p>
+      <textarea id="p-json" rows="18" spellcheck="false"></textarea>
+      <p id="p-erro" class="erro"></p>
+      <menu><button value="cancel" formnovalidate>Fechar</button><button class="primario" value="default">Salvar</button></menu>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
