@@ -13,7 +13,7 @@ Seus dados ficam só no seu computador (pasta `dados/`). Nada é enviado para se
 ## Instalação (5 minutos)
 
 1. Instale o **Node.js LTS**: https://nodejs.org (próximo, próximo, concluir).
-2. Descompacte o arquivo **`Buscador-de-Vagas.zip`** numa pasta do seu computador (ex.: Documentos).
+2. Baixe o projeto: aqui no GitHub, botão verde **Code → Download ZIP** (ou `git clone https://github.com/SimplyPaulo/buscador-de-vagas.git`) e descompacte numa pasta do seu computador (ex.: Documentos).
 3. Abra:
    - **Windows:** dois cliques em **`Iniciar.bat`**;
    - **macOS/Linux:** no terminal, `sh iniciar.sh`.
