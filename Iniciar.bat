@@ -11,7 +11,7 @@ if errorlevel 1 (
   exit /b
 )
 if not exist node_modules (
-  echo Instalando dependencias pela primeira vez (1 a 2 minutos)...
+  echo Instalando dependencias pela primeira vez, pode levar 1 a 2 minutos...
   call npm install --omit=dev
 )
 start "" http://localhost:3210
