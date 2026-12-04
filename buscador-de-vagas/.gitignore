@@ -1,0 +1,11 @@
+# dependências
+node_modules/
+
+# dados pessoais de quem usa o programa (nunca vão para o repositório)
+dados/*
+!dados/.gitkeep
+curriculos-gerados/
+
+# sistema
+.DS_Store
+Thumbs.db
